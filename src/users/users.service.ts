@@ -109,6 +109,13 @@ export class UsersService {
     return user;
   }
 
+  /** Dados mínimos para exibir quem é o aluno/admin numa listagem (sem avatar assinado). */
+  findBasicByIds(ids: string[]) {
+    return this.userModel
+      .find({ _id: { $in: ids } })
+      .select('name email phone role deletedAt');
+  }
+
   async findAll(filter: Partial<{ role: Role; institutionId: string }> = {}) {
     const users = await this.userModel
       .find({ ...filter, deletedAt: null })

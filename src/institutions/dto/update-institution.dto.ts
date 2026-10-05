@@ -36,4 +36,8 @@ export class UpdateInstitutionDto {
   @IsOptional()
   @IsBoolean()
   landingPageEnabled?: boolean;
+
+  @IsOptional()
+  @IsBoolean()
+  checkoutEnabled?: boolean;
 }

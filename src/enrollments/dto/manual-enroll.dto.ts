@@ -1,4 +1,4 @@
-import { IsMongoId, IsOptional } from 'class-validator';
+import { IsMongoId, IsNumber, IsOptional, Min } from 'class-validator';
 
 export class ManualEnrollDto {
   @IsMongoId()
@@ -12,4 +12,13 @@ export class ManualEnrollDto {
   @IsOptional()
   @IsMongoId()
   moduleId?: string;
+
+  /**
+   * Valor recebido em dinheiro. Ausente = preço atual do módulo/trilha. 0 = cortesia
+   * (libera o acesso sem registrar pedido).
+   */
+  @IsOptional()
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  amount?: number;
 }

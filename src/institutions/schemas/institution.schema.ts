@@ -48,6 +48,13 @@ export class Institution {
   /** Liga a vitrine pública de cursos como página inicial (frontend). */
   @Prop({ default: false })
   landingPageEnabled: boolean;
+
+  /**
+   * Desligado = o aluno não consegue comprar pelo app (sem /payments/checkout); o acesso a
+   * conteúdo pago só é liberado por matrícula manual do admin (pagamento presencial).
+   */
+  @Prop({ default: true })
+  checkoutEnabled: boolean;
 }
 
 export const InstitutionSchema = SchemaFactory.createForClass(Institution);

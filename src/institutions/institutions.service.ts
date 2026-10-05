@@ -44,6 +44,12 @@ export class InstitutionsService {
     return this.toPublic(await this.getOrCreateDefault());
   }
 
+  /** Documentos anteriores ao campo não têm `checkoutEnabled` — ausente conta como ligado. */
+  async isCheckoutEnabled(): Promise<boolean> {
+    const institution = await this.getOrCreateDefault();
+    return institution.checkoutEnabled !== false;
+  }
+
   async getOrCreateDefault(): Promise<InstitutionDocument> {
     const existing = await this.institutionModel.findOne();
     if (existing) return existing;

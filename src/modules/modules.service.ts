@@ -63,6 +63,13 @@ export class ModulesService {
     return Promise.all(modules.map((m) => this.toPublic(m)));
   }
 
+  /** Só id + título, para rotular listagens sem gerar URLs assinadas de capa. */
+  findTitlesByCourse(courseId: string) {
+    return this.moduleModel
+      .find(idFilter('$courseId', courseId))
+      .select('title');
+  }
+
   async findById(id: string): Promise<CourseModuleDocument> {
     const module = await this.moduleModel.findById(id);
     if (!module) throw new NotFoundException('Módulo não encontrado');

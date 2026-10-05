@@ -15,6 +15,8 @@ export enum PaymentMethod {
   BOLETO = 'boleto',
   CREDIT_CARD = 'credit_card',
   DEBIT_CARD = 'debit_card',
+  /** Pagamento presencial registrado pelo admin na matrícula manual — sem gateway. */
+  CASH = 'cash',
 }
 
 @Schema({ timestamps: true })

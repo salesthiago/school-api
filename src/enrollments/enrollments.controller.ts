@@ -2,7 +2,10 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
+  HttpCode,
+  Param,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -91,30 +94,35 @@ export class EnrollmentsController {
     return this.enrollmentsService.enrollFree(user.userId, dto.courseId);
   }
 
+  /**
+   * Matrícula presencial: o admin libera o acesso e o pagamento fica registrado como
+   * dinheiro (pedido `cash` já pago). Funciona com o checkout ligado ou desligado.
+   */
   @Post('manual')
   @UseGuards(RolesGuard)
   @Roles(Role.ADMIN)
-  async manualEnroll(
-    @Body() dto: ManualEnrollDto,
+  manualEnroll(@Body() dto: ManualEnrollDto, @CurrentUser() user: JwtUser) {
+    return this.enrollmentsService.enrollManually(dto, user.userId);
+  }
+
+  /** Alunos matriculados no curso — professor só enxerga os dos próprios cursos. */
+  @Get('course/:courseId')
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN, Role.TEACHER)
+  async findByCourse(
+    @Param('courseId') courseId: string,
     @CurrentUser() user: JwtUser,
   ) {
-    if (dto.moduleId) {
-      const courseModule = await this.modulesService.findById(dto.moduleId);
-      return this.enrollmentsService.grantManually(
-        dto.studentId,
-        courseModule.courseId.toString(),
-        user.userId,
-        dto.moduleId,
-      );
-    }
+    const course = await this.coursesService.findById(courseId);
+    this.coursesService.assertOwnership(course, user);
+    return this.enrollmentsService.findByCourse(courseId);
+  }
 
-    if (!dto.courseId) {
-      throw new BadRequestException('Informe moduleId ou courseId');
-    }
-    return this.enrollmentsService.grantManually(
-      dto.studentId,
-      dto.courseId,
-      user.userId,
-    );
+  @Delete(':id')
+  @HttpCode(204)
+  @UseGuards(RolesGuard)
+  @Roles(Role.ADMIN)
+  revoke(@Param('id') id: string, @CurrentUser() user: JwtUser) {
+    return this.enrollmentsService.revokeById(id, user.userId);
   }
 }

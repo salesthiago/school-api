@@ -5,6 +5,9 @@ import { EnrollmentsService } from './enrollments.service';
 import { EnrollmentsController } from './enrollments.controller';
 import { ModulesModule } from '../modules/modules.module';
 import { CoursesModule } from '../courses/courses.module';
+import { OrdersModule } from '../orders/orders.module';
+import { UsersModule } from '../users/users.module';
+import { AuditModule } from '../audit/audit.module';
 
 @Module({
   imports: [
@@ -13,6 +16,9 @@ import { CoursesModule } from '../courses/courses.module';
     ]),
     ModulesModule,
     CoursesModule,
+    OrdersModule,
+    UsersModule,
+    AuditModule,
   ],
   controllers: [EnrollmentsController],
   providers: [EnrollmentsService],

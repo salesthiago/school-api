@@ -15,6 +15,7 @@ import { ModulesService } from '../modules/modules.service';
 import { CoursesService } from '../courses/courses.service';
 import { EnrollmentsService } from '../enrollments/enrollments.service';
 import { AuditService } from '../audit/audit.service';
+import { InstitutionsService } from '../institutions/institutions.service';
 import { JwtUser } from '../common/decorators/current-user.decorator';
 
 @Injectable()
@@ -28,9 +29,16 @@ export class PaymentsService {
     private coursesService: CoursesService,
     private enrollmentsService: EnrollmentsService,
     private auditService: AuditService,
+    private institutionsService: InstitutionsService,
   ) {}
 
   async checkout(dto: CheckoutDto, student: JwtUser) {
+    if (!(await this.institutionsService.isCheckoutEnabled())) {
+      throw new BadRequestException(
+        'A compra online está desabilitada. Procure a secretaria para efetuar o pagamento e liberar seu acesso.',
+      );
+    }
+
     let moduleId: string | undefined;
     let courseId: string;
     let amount: number;

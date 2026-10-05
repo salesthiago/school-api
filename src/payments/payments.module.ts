@@ -17,6 +17,7 @@ import { ModulesModule } from '../modules/modules.module';
 import { CoursesModule } from '../courses/courses.module';
 import { EnrollmentsModule } from '../enrollments/enrollments.module';
 import { AuditModule } from '../audit/audit.module';
+import { InstitutionsModule } from '../institutions/institutions.module';
 
 @Module({
   imports: [
@@ -29,6 +30,7 @@ import { AuditModule } from '../audit/audit.module';
     CoursesModule,
     EnrollmentsModule,
     AuditModule,
+    InstitutionsModule,
   ],
   controllers: [PaymentsController, PaymentSettingsController],
   providers: [
